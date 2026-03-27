@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Bakery - Contact</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  transition:all 0.4s ease;
+  color:#ffd6ec;
+}
+
+body{
+  background: linear-gradient(135deg,#1a0015,#330022,#4d0033);
+  background-size:400% 400%;
+  animation:gradientLuxury 15s ease infinite;
+  font-family:'Playfair Display','Georgia',serif;
+}
+
+@keyframes gradientLuxury{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.bg-blur{
+  position:fixed;
+  width:400px;
+  height:400px;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:0.3;
+  z-index:-1;
+  animation:moveBlob 20s infinite alternate ease-in-out;
+}
+
+.bg-blur.one{background:#ff4da6; top:-100px; left:-100px;}
+.bg-blur.two{background:#ff80bf; bottom:-150px; right:-100px; animation-delay:5s;}
+.bg-blur.three{background:#ff1a8c; top:50%; left:40%; animation-delay:10s;}
+
+@keyframes moveBlob{
+  0%{transform:translate(0,0);}
+  100%{transform:translate(50px,50px);}
+}
+
+nav {
+  background: rgba(20, 0, 15, 0.8);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 105, 180, 0.3);
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+nav ul {
+  display: flex;
+  flex-direction: row;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+nav ul li {
+  flex: 1;
+}
+
+nav ul li a {
+  color: #ff9ecf;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: block;
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+}
+nav ul li a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #ff4da6;
+}
+
+
+.logo{
+  text-align:center;
+  padding:40px 0 10px;
+}
+
+.logo img{
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  box-shadow:0 0 20px rgba(255,0,128,0.6);
+}
+
+
+section{
+  padding:80px 20px;
+}
+
+.section-box{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+  border-radius:30px;
+  padding:50px;
+  max-width:1100px;
+  margin:auto;
+  box-shadow:0 10px 40px rgba(255,0,128,0.3);
+}
+
+h2{
+  font-size:40px;
+  text-align:center;
+  color:#ff80bf;
+  margin-bottom:40px;
+  text-shadow:0 0 15px rgba(255,0,128,0.6);
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+}
+
+.contact-block h4{
+  color:#ff4da6;
+  margin-bottom:15px;
+  text-shadow:0 0 8px rgba(255,0,128,0.6);
+}
+
+.contact-block p{
+  line-height:1.8;
+  color:#ffd6ec;
+}
+
+.contact-block a{
+  color:#ff9ecf;
+  text-decoration:none;
+}
+
+.contact-block a:hover{
+  text-shadow:0 0 10px #ff4da6;
+}
+
+
+.btn-pink{
+  background:linear-gradient(45deg,#ff4da6,#ff1a8c);
+  border:none;
+  border-radius:50px;
+  padding:10px 25px;
+  font-weight:600;
+  box-shadow:0 5px 20px rgba(255,0,128,0.4);
+}
+
+.btn-pink:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 30px rgba(255,0,128,0.6);
+}
+
+
+footer{
+  background:linear-gradient(45deg,#ff4da6,#ff1a8c);
+  text-align:center;
+  padding:25px;
+  margin-top:60px;
+}
+
+
+@media(max-width:768px){
+  .contact-grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-blur one"></div>
+<div class="bg-blur two"></div>
+<div class="bg-blur three"></div>
+
+<div class="logo">
+<a href="home.html"><img src="logo1.jpg" alt="logo"></a>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background: rgba(20,0,15,0.9); backdrop-filter: blur(15px);">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-pink" href="home.html">Sweet Bakery</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto text-center">
+        <li class="nav-item"><a class="nav-link" href="sweet.html">Sweets</a></li>
+        <li class="nav-item"><a class="nav-link" href="bakery.html">Bakery</a></li>
+        <li class="nav-item"><a class="nav-link" href="gift.html">Hampers</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section>
+<div class="section-box">
+
+<h2>Get In Touch</h2>
+
+<div class="contact-grid">
+
+<div class="contact-block">
+<h4>Our Locations</h4>
+<p>
+Main Market Road, Block A<br>
+Gulshan Town, Lahore, Pakistan<br><br>
+Main Road, Block B<br>
+Shahra-e-Faisal, Karachi, Pakistan
+</p>
+
+<h4>Opening Hours</h4>
+<p>
+Monday – Friday: 9:00 AM – 9:00 PM<br>
+Saturday: 10:00 AM – 11:00 PM<br>
+Sunday: Closed
+</p>
+</div>
+
+<div class="contact-block">
+<h4>Email Us</h4>
+<p>
+<a href="mailto:info@sweetbakery.com">info@sweetbakery.com</a><br>
+<a href="mailto:orders@sweetbakery.com">orders@sweetbakery.com</a><br>
+<a href="mailto:support@sweetbakery.com">support@sweetbakery.com</a>
+</p>
+
+<h4>Call Us</h4>
+<p>
++92 300 1234567<br>
++92 312 1234567<br>
++92 333 1234567
+</p>
+
+<br>
+<a href="home.html" class="btn btn-pink">Back To Home</a>
+
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 Sweet Bakery | All Rights Reserved
+</footer>
+
+</body>
+</html>

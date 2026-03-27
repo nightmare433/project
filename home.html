@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our - Sweet Bakery - Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: all 0.4s ease;
+  color: #ffd6ec;
+  text-shadow: none;
+}
+ body {
+  background: linear-gradient(135deg, #1a0015, #330022, #4d0033);
+  background-size: 400% 400%;
+  animation: gradientLuxury 15s ease infinite;
+  color: #ffb3d9;
+  text-shadow: 0 0 2px rgba(255, 128, 191, 0.8);
+  cursor: url('https://cur.cursors-4u.net/cursors/cur-9/cur817.cur'), auto;
+  font-family: 'Playfair Display', 'Georgia', serif;
+}
+img{
+  max-width: 100%;
+  height: auto;
+}
+@keyframes gradientLuxury {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+nav {
+  background: rgba(20, 0, 15, 0.8);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 105, 180, 0.3);
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+nav ul {
+  display: flex;
+  flex-direction: row;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+nav ul li {
+  flex: 1;
+}
+
+nav ul li a {
+  color: #ff9ecf;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: block;
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+}
+nav ul li a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #ff4da6;
+}
+.logo {
+  position: absolute;
+  top: -44px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  border-radius: 50%;
+} 
+.logo img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      
+    }
+.carousel-item img {
+  height: 70vh;
+  min-height: 300px;
+  object-fit: cover;
+}
+.card-img-top {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+}
+.card-body {
+  padding: 20px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+}
+    .card-title {
+  font-weight: 700;
+  color: rgb(250, 108, 108);
+  margin-bottom: 10px;
+    } 
+.card-text {
+  font-size: 14px;
+  color: pink;
+  margin-bottom: 15px;
+  flex-grow: 1;
+    }
+
+.hero {
+  position: relative;
+}
+.btn-pink {
+  background: linear-gradient(45deg, #ff4da6, #ff1a8c);
+  border: none;
+  border-radius: 50px;
+  padding: 10px 25px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: 0.4s ease;
+  box-shadow: 0 5px 20px rgba(255, 0, 128, 0.4);
+}
+
+.btn-pink:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 0, 128, 0.6);
+}
+footer {
+  background: linear-gradient(45deg, #ff4da6, #ff1a8c);
+  color: #f8d7e5;
+  padding: 20px;
+  text-align: center;
+  margin-top: 40px;
+    }
+.card {
+  background: rgba(255, 192, 203, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  border: 1px solid rgba(255, 192, 203, 0.2);
+  box-shadow: 0 10px 40px rgba(255, 0, 128, 0.2);
+  transition: all 0.5s ease;
+  position: relative;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(255, 0, 128, 0.5);
+}
+    hr {
+  height: 2px;
+  border: none;
+  background: linear-gradient(to right, transparent, #ff4da6, transparent);
+  margin: 40px 0;
+}
+  h2 {
+  font-size: 40px;
+  font-weight: 300;
+  color: #ff80bf;
+  text-align: center;
+  padding: 15px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(255, 0, 128, 0.5);
+
+}
+div a img:hover {
+  transform: scale(1.05);
+  transition: 0.3s ease;
+  border: 1px solid rgb(255, 42, 42); 
+}
+p strong b {
+  color: rgb(255, 0, 0);
+  font-size: 16px;
+}
+.contact {
+
+  display: flex;
+  place-content: center;
+  gap: 10px;
+}
+.bg-blur {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.3;
+  z-index: -1;
+  animation: moveBlob 20s infinite alternate ease-in-out;
+}
+
+.bg-blur.one {
+  background: #ff4da6;
+  top: -100px;
+  left: -100px;
+}
+
+.bg-blur.two {
+  background: #ff80bf;
+  bottom: -150px;
+  right: -100px;
+  animation-delay: 5s;
+}
+
+.bg-blur.three {
+  background: #ff1a8c;
+  top: 50%;
+  left: 40%;
+  animation-delay: 10s;
+}
+
+@keyframes moveBlob {
+  0% { transform: translateY(0) translateX(0); }
+  100% { transform: translateY(50px) translateX(50px); }
+}
+.product{
+   display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+section {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.section-box {
+  background: rgba(255,255,255,0.05);
+  border-radius: 30px;
+  padding: 50px;
+  backdrop-filter: blur(20px);
+  margin-bottom: 60px;
+}
+.footer {
+  background: #111;
+  color: #fff;
+  padding: 60px 20px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer .container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.footer-section h2.logo {
+  color: #ff69b4;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.footer-section h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #ff69b4;
+}
+
+.footer-section p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  text-decoration: none;
+  color: #ccc;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-section ul li a:hover {
+  color: #ff69b4;
+  padding-left: 5px;
+}
+
+.social-icons a {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 18px;
+  color: #fff;
+  background: #222;
+  padding: 10px;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  background: #ff69b4;
+  transform: translateY(-5px);
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  margin-top: 40px;
+  padding-top: 20px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+
+@media(max-width: 768px) {
+  .footer {
+    text-align: center;
+  }
+
+  .social-icons a {
+    margin-bottom: 10px;
+  }
+}
+    
+  </style>
+</head>
+<body>
+<div class="bg-blur one"></div>
+<div class="bg-blur two"></div>
+<div class="bg-blur three"></div>
+
+  <div class="hero">
+    <div class="logo">
+      <a href="home.html"><img src="logo1.jpg" alt="logo"></a>
+    </div>
+
+    <header class="container mt-5">
+      <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active" data-bs-interval="5000">
+            <img src="bnr.jpg" class="d-block w-100 img-fluid" alt="Sweet Delights Banner">
+          </div>
+          <div class="carousel-item" data-bs-interval="3000">
+            <img src="bnr2.jpg" class="d-block w-100 img-fluid" alt="Almond Sweets">
+          </div>
+          <div class="carousel-item">
+            <img src="bnr3.jpg" class="d-block w-100 img-fluid" alt="Kaju Sweets">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+        
+      </div>
+      </header>
+  </div>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background: rgba(20,0,15,0.9); backdrop-filter: blur(15px);">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-pink" href="#">Sweet Bakery</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto text-center">
+        <li class="nav-item"><a class="nav-link" href="#sweet">Sweets</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bakery">Bakery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gift">Hampers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<hr>
+  <section class="container my-5">
+    <h2 id="sweet">Product - Sweets</h2>
+    <hr>
+    <div class="row section-box">
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="gulab1.jpg" class="card-img-top" alt="Gulab Jamun">
+          <div class="card-body">
+            <h5 class="card-title">Gulab Jamun</h5>
+            <p class="card-text"><Strong><b>Price: 10$</b></Strong><br>Crunchy, sweet, and perfect for gifting.</p>
+            <h5 class="card-title">Ingredients:</h5>
+            <p>
+              Milk Powder | All-Purpose Flour | Ghee | Sugar syrup | Khoya (mawa)
+
+            </p>
+            <h5 class="card-title">Nutritional Value:</h5>
+            <p>Calories: 149–175 | Fat: 7–8g | Carbs: 35–40g  | Protein: 2–3g</p>
+            <a id="one" href="sweet.html" class="btn btn-pink">More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="jalebi.jpg" class="card-img-top" alt="Jalebi">
+          <div class="card-body">
+            <h5 class="card-title">Jalebi</h5>
+            <p class="card-text"><Strong><b>Price: 5$</b></Strong><br>Crispy, sweet, and perfect for gifting.</p>
+            <h5 class="card-title">Ingredients:</h5>
+            <p>
+              All-Purpose Flour | Ghee | Sugar syrup | Gram Flour | Yogurt
+
+            </p>
+            <h5 class="card-title">Nutritional Value:</h5>
+            <p>Calories: 150-157g  | Fat: 3.5g | Carbs: 29g  | Protein: 1.3g</p>
+            <a id="one" href="sweet.html" class="btn btn-pink">More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="rasgulla.jpg" class="card-img-top" alt="Rasgulla">
+          <div class="card-body">
+            <h5 class="card-title">Rasgulla</h5>
+            <p class="card-text"><Strong><b>Price: 12$</b></Strong><br>Soft, spongy, and perfect for gifting.</p>
+            <h5 class="card-title">Ingredients:</h5>
+            <p>
+              Chhena | Semolina | Sugar syrup | cardamom/rose essence
+
+            </p>
+            <h5 class="card-title">Nutritional Value:</h5>
+            <p>Calories: 106–186 | Fat: 2–3g  | Carbs: 25–30g  | Protein: 4–5g</p>
+            <a id="one" href="sweet.html" class="btn btn-pink">More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+<hr>
+    <h2 id="bakery">Product - Bakery</h2>
+    <hr>
+    <div class="row section-box">
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="cake.jpg" class="card-img-top" alt="Almond Sweets">
+          <div class="card-body">
+            <h5 class="card-title">Blush Rose Delight</h5>
+            <p class="card-text"><Strong><b>Price: 22.99$</b></Strong><br>Crunchy, sweet, and perfect for gifting.</p>
+            <h5 class="card-title">Ingredients:</h5>
+            <p>
+              Cake Flour | Sugar | Eggs | Butter | Milk (or cream)
+
+            </p>
+            <h5 class="card-title">Nutritional Value:</h5>
+            <p>Calories: 106–186 | Fat: 2–3g  | Carbs: 25–30g  | Protein: 4–5g</p>
+            <a id="two" href="bakery.html" class="btn btn-pink">More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="Chocolate.jpg" class="card-img-top" alt="Kaju Sweets">
+          <div class="card-body">
+            <h5 class="card-title">Chocolate Fudge</h5>
+            <p class="card-text"><Strong><b>Price: 25$</b></Strong><br>Rich chocolate fudge for every occasion.</p>
+            <h5 class="card-title">Ingredients:</h5>
+            <p>
+              Cake Flour | Sugar | Eggs | Butter | Cocoa powder
+
+            </p>
+            <h5 class="card-title">Nutritional Value:</h5>
+            <p>Calories: 106–186 | Fat: 2–3g  | Carbs: 25–30g  | Protein: 4–5g</p>
+            <a id="two" href="bakery.html" class="btn btn-pink">More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="lotus.jpg" class="card-img-top" alt="Chocolate Cake">
+          <div class="card-body">
+            <h5 class="card-title">Lotus Biscoff Cake</h5>
+            <p class="card-text"><Strong><b>Price: 20.99$</b></Strong><br>Moist, decadent, and irresistible.</p>
+            <h5 class="card-title">Ingredients:</h5>
+            <p>
+              Biscoff biscuits | Sugar | Eggs | Butter | Biscoff spread
+
+            </p>
+            <h5 class="card-title">Nutritional Value:</h5>
+            <p>Calories: 350–400 | Fat: 15–18g  | Carbs: 50g  | Protein: 4–5g</p>
+            <a id="two" href="bakery.html" class="btn btn-pink">More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+<hr>
+
+    <h2 id="gift">Gift - Hampers</h2>
+<hr>
+    <div class="row section-box">
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="lux.jpg" class="card-img-top" alt="Almond Sweets">
+          <div class="card-body">
+            <h5 class="card-title">Luxury Hampers</h5>
+            <p class="card-text"><Strong><b>Price: 70$</b></Strong><br>Our luxury hampers blend premium sweets, gourmet treats, and elegant packaging for unforgettable gifting.</p>
+            <h5 class="card-title">Items:</h5>
+            <p>
+              Premium sweets (like kaju katli, pista rolls) | Gourmet Chocolates | Imported Biscuits | Decorative packaging
+
+            </p>
+            <a id="three" href="sweet.html" class="btn btn-pink">More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="fest.jpg" class="card-img-top" alt="Kaju Sweets">
+          <div class="card-body">
+            <h5 class="card-title">Festival Hampers</h5>
+            <p class="card-text"><Strong><b>Price: 60$</b></Strong><br>Our festival hampers celebrate tradition with vibrant assortments of mithai, dry fruits, and festive décor.</p>
+            <h5 class="card-title">Items:</h5>
+            <p>
+              Festival-specific, Eid hampers with dates | Diwali hampers with diyas | Valentine hampers with heart-shaped sweets .
+
+            </p>
+            <a id="three" href="sweet.html" class="btn btn-pink">More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="cost.jpg" class="card-img-top" alt="Customized Hampers">
+          <div class="card-body">
+            <h5 class="card-title">Customized Hampers</h5>
+            <p class="card-text"><Strong><b>Price: 75$</b></Strong><br>Our customized hampers let you handpick favorite delights, creating a personal gift with unique charm.</p>
+            <h5 class="card-title">Items:</h5>
+            <p>
+              Personalized with customer’s choice—like including Lotus Biscoff cake slices, chocolate fudge brownies, or bakery items.
+
+            </p>
+            <a id="three" href="sweet.html" class="btn btn-pink">More</a>
+          </div>
+        </div>
+      </div>
+    </div><hr>
+    <h2 id="about">About - Us</h2>
+<hr>
+    <div class="row section-box">
+        <div class="col-md-12">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title" >About - Us</h5>
+              <p class="card-text">Sweet Bakery is a family-owned bakery with over 10 years of experience in creating high-quality baked goods rooted in tradition and care. What started as a small family passion has grown into a trusted name, known for consistency, craftsmanship, and authentic flavors. <br><br>Every product at Sweet Bakery is freshly prepared using carefully selected ingredients and time-tested recipes. From classic breads and pastries to custom cakes and desserts, we focus on quality in every detail—from baking to presentation. <br><br>As a family business, we value strong relationships with our customers and our community. With years of experience behind us, we are proud to offer baked goods that bring comfort, celebration, and sweetness to every occasion.</p>
+            </div>
+        </div>
+      </div>
+      <div class="col-md-12">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title" >Past - Events</h5>
+              <p class="card-text"><strong><b>Spring Baking Workshop 2025</b></strong><br>
+              We hosted a hands-on pastry workshop for the community, teaching participants how to make classic croissants and sweet treats. <br><br>
+            <strong><b>Holiday Cookie Drive 2024</b></strong><br>
+          Our team baked over 500 cookies, sharing them with local shelters and bringing smiles to families in need. <br><br>
+        <strong><b>Sweet Bakery Anniversary 2023</b></strong><br>
+    Celebrated 10 years of family baking with a weekend of free tastings, special cake demos, and community fun.</p>
+            </div>
+        </div>
+      </div>
+      <div class="col-md-12">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title" >Future - Events</h5>
+              <p class="card-text"><strong><b>Valentine’s Day Special 2026</b></strong><br>
+                Limited-edition heart-shaped cakes and chocolate pastries for pre-order, available from February 1–14. <br><br>
+                <strong><b>Summer Cupcake Decorating Class</b></strong><br>
+                A fun family workshop in June where participants can learn to decorate cupcakes like a pro. <br><br>
+                <strong><b>Holiday Gift Orders 2026</b></strong><br>
+                Starting November, place your holiday cake and pastry orders to celebrate the season with Sweet Bakery’s signature flavors.
+              </p>
+            </div>
+        </div>
+      </div>
+      <a href="about.html" class="btn btn-pink">Learn - More</a>
+    </div>
+    <hr>
+     <h2>Get - In - Touch</h2>
+<hr>
+<br>
+      
+     <hr>
+    <div class="contact">
+    <div class="col-md-4 section-box">
+        <div class="card shadow-sm" style="height: 200px;">
+          <div class="card-body">
+            <h5 class="card-title">Email - Us</h5>
+            <p class="card-text">For inquiries, orders, or feedback, reach out to us at <strong><b> <a href="mailto:muhammadasaadullah08@gmail.com">support@sweetbakery.com</a></b></strong>.</p>
+            <a id="email" href="email us.html" class="btn btn-pink">Learn More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 section-box">
+        <div id="contact" class="card shadow-sm" style="height: 200px;">
+          <div class="card-body">
+            <h5 class="card-title">Contact - Us</h5>
+            <p class="card-text">For inquiries, orders, or feedback, reach out to us at <strong><b>+1 (123) 456-7890</b></strong>.</p>
+            <a id="contact" href="contact.html" class="btn btn-pink">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer class="footer">
+  <div class="container">
+    
+    <div class="footer-content">
+      
+      <div class="footer-section">
+        <h2 class="logo"></h2>
+        <p>
+          Serving happiness with every bite since 2016. 
+          Freshly baked cakes, pastries, and desserts made with love 
+          and the finest ingredients.
+        </p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="email us.html">Email</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>Email: info@sweetbakery.com</p>
+        <p>Phone: +92 300 1234567</p>
+        <p>Location: Karachi, Pakistan</p>
+      </div>
+
+      
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Sweet Bakery | All Rights Reserved</p>
+    </div>
+
+  </div>
+</footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+</body>
+</html>
